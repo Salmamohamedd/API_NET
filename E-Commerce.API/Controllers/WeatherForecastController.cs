@@ -3,7 +3,10 @@ using Microsoft.AspNetCore.Mvc;
 namespace E_Commerce.API.Controllers
 {
     [ApiController]
-    [Route("[controller]")]
+    [Route("api/[controller]")] // BaseUrl/api/WeatherForecast
+    // Inherit from ControllerBase
+    // API Controller => Inherits from ControllerBase
+    // MVC Controller => Inherits from Controller => Inherits from ControllerBase
     public class WeatherForecastController : ControllerBase
     {
         private static readonly string[] Summaries = new[]
