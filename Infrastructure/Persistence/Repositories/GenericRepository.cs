@@ -1,9 +1,4 @@
-﻿using Domain.Contracts;
-using Domain.Entities;
-using Persistence.Data;
-using System.Threading.Tasks;
-
-namespace Persistence.Repositories
+﻿namespace Persistence.Repositories
 {
     public class GenericRepository<TEntity, TKey>(StoreDbContext _dbContext) : IGenericRepository<TEntity, TKey> where TEntity : BaseEntity<TKey>
     {
