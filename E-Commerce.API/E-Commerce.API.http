@@ -1,6 +1,6 @@
 @E_Commerce.API_HostAddress = http://localhost:5135
 
-GET {{E_Commerce.API_HostAddress}}/weatherforecast/
+GET {{E_Commerce.API_HostAddress}}/api/weatherforecast/
 Accept: application/json
 
 ###

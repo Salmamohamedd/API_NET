@@ -1,5 +1,6 @@
 namespace E_Commerce.API
 {
+    // Model
     public class WeatherForecast
     {
         public DateOnly Date { get; set; }
