@@ -1,6 +1,4 @@
-﻿using Domain.Entities;
-
-namespace Domain.Contracts
+﻿namespace Domain.Contracts
 {
     public interface IGenericRepository<TEntity, TKey> where TEntity : BaseEntity<TKey>
     {
@@ -14,5 +12,11 @@ namespace Domain.Contracts
         void Delete(TEntity entity);
         // Update
         void Update(TEntity entity);
+        #region Specifications
+        // GetAll
+        Task<IEnumerable<TEntity>> GetAllAsync(ISpecifications<TEntity, TKey> specifications);
+        // GetById
+        Task<TEntity?> GetByIdAsync(ISpecifications<TEntity, TKey> specifications);
+        #endregion
     }
 }
