@@ -37,5 +37,14 @@ namespace Services.Specifications
         => OrderByDescending = orderByDescExpression;
 
         #endregion
+
+        #region Pagination [Skip - Take]
+        public int Skip => throw new NotImplementedException();
+
+        public int Take => throw new NotImplementedException();
+
+        public bool IsPaginated => throw new NotImplementedException();
+
+        #endregion
     }
 }
