@@ -2,6 +2,7 @@
 using Domain.Contracts;
 using Domain.Entities.ProductModule;
 using Services.Abstraction.Contracts;
+using Services.Specifications;
 using Shared.DTOs;
 
 namespace Services.Implementations
@@ -20,7 +21,8 @@ namespace Services.Implementations
 
         public async Task<IEnumerable<ProductResultDto>> GetAllProductsAsync()
         {
-            var products = await _unitOfWork.GetRepository<Product, int>().GetAllAsync();
+            var specifications = new ProductWithBrandAndTypeSpecifications();
+            var products = await _unitOfWork.GetRepository<Product, int>().GetAllAsync(specifications);
             var productsResult = _mapper.Map<IEnumerable<ProductResultDto>>(products);
             return productsResult;
         }
@@ -34,7 +36,8 @@ namespace Services.Implementations
 
         public async Task<ProductResultDto> GetProductByIdAsync(int id)
         {
-            var product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(id);
+            var specifications = new ProductWithBrandAndTypeSpecifications(id);
+            var product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(specifications);
             var productResult = _mapper.Map<ProductResultDto>(product);
             return productResult;
         }
