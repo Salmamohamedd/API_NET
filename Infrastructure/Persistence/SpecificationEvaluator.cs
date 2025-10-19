@@ -10,6 +10,12 @@ namespace Persistence
             var query = inputQuery;
             if (specifications.Criteria is not null) // where
                 query = query.Where(specifications.Criteria);
+
+            if (specifications.OrderBy is not null) // OrderBy
+                query = query.OrderBy(specifications.OrderBy);
+            if (specifications.OrderByDescending is not null) // OrderByDescending
+                query = query.OrderByDescending(specifications.OrderByDescending);
+
             if (specifications.IncludeExpressions is not null && specifications.IncludeExpressions.Count > 0)
             {
                 //foreach (var exp in specifications.IncludeExpressions)

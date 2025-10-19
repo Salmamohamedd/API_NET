@@ -8,5 +8,9 @@
         // .Include(p => p.ProductType).Include(p => p.ProductBrand)
         public List<Expression<Func<TEntity, object>>> IncludeExpressions { get; }
 
+        // OrderBy, OrderByDescending [Expression]
+        public Expression<Func<TEntity, object>> OrderBy { get; }
+        public Expression<Func<TEntity, object>> OrderByDescending { get; }
+
     }
 }
