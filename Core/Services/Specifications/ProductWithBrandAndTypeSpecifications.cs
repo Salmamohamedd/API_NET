@@ -9,7 +9,8 @@ namespace Services.Specifications
         // Get All Products with ProductBrand and ProductType [Include]
         public ProductWithBrandAndTypeSpecifications(ProductSpecificationParameters parameters)
             : base(p => (!parameters.TypeId.HasValue || p.TypeId == parameters.TypeId) &&
-                        (!parameters.BrandId.HasValue || p.BrandId == parameters.BrandId))
+                        (!parameters.BrandId.HasValue || p.BrandId == parameters.BrandId) &&
+                        (string.IsNullOrEmpty(parameters.Search) || p.Name.ToLower().ToLower().Contains(parameters.Search.ToLower())))
         // where(p => p.BrandId == brandId && p.TypeId == typeId)
         {
             AddIncludes(p => p.ProductType);
