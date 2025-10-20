@@ -26,6 +26,8 @@ namespace Persistence
                 currentQuery.Include(expression));
             }
 
+            if (specifications.IsPaginated) // Pagination
+                query = query.Skip(specifications.Skip).Take(specifications.Take);
             return query;
         }
     }
