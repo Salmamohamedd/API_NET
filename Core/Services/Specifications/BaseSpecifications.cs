@@ -51,7 +51,7 @@ namespace Services.Specifications
             IsPaginated = true;
             Take = pageSize; // 10 => Take second 10 products
             Skip = (pageIndex - 1) * pageSize; // (2 - 1) * 10 = 10 => Skip first 10 products
-            Skip = Skip < 0 ? 0 : Skip;
+            //Skip = Skip < 0 ? 0 : Skip;
         }
 
         #endregion
