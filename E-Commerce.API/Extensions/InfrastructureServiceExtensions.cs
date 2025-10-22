@@ -1,4 +1,6 @@
-﻿namespace E_Commerce.API.Extensions
+﻿using StackExchange.Redis;
+
+namespace E_Commerce.API.Extensions
 {
     public static class InfrastructureServiceExtensions
     {
@@ -10,6 +12,11 @@
             });
             services.AddScoped<IDataSeeding, DataSeeding>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddSingleton<IConnectionMultiplexer>((_) =>
+            {
+                return ConnectionMultiplexer.Connect(configuration.GetConnectionString("RedisConnection")!);
+            });
+            services.AddScoped<IBasketRepository, BasketRepository>();
             return services;
         }
     }
