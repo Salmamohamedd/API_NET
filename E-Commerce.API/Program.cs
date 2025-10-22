@@ -1,4 +1,5 @@
 using Domain.Contracts;
+using E_Commerce.API.Middlewares;
 using Microsoft.EntityFrameworkCore;
 using Persistence.Data;
 using Persistence.Repositories;
@@ -34,6 +35,10 @@ namespace E_Commerce.API
             using var scope = app.Services.CreateScope();
             var objOfDataSeeding = scope.ServiceProvider.GetRequiredService<IDataSeeding>();
             await objOfDataSeeding.SeedDataAsync();
+
+            // Middleware for Global Exception Handling
+            app.UseMiddleware<GlobalExceptionHandlingMiddleware>();
+
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
