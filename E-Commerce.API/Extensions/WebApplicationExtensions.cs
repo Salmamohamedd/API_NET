@@ -7,6 +7,7 @@
             using var scope = app.Services.CreateScope();
             var objOfDataSeeding = scope.ServiceProvider.GetRequiredService<IDataSeeding>();
             await objOfDataSeeding.SeedDataAsync();
+            await objOfDataSeeding.SeedIdentityDataAsync();
 
             return app;
         }

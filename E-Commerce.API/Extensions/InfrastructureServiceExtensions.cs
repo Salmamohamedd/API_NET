@@ -18,6 +18,16 @@
             {
                 return ConnectionMultiplexer.Connect(configuration.GetConnectionString("RedisConnection")!);
             });
+            services.AddIdentity<User, IdentityRole>(options =>
+            {
+                options.Password.RequireNonAlphanumeric = true;
+                options.Password.RequireDigit = true;
+                options.Password.RequireUppercase = true;
+                options.Password.RequireLowercase = true;
+                options.User.RequireUniqueEmail = true;
+            }).AddEntityFrameworkStores<IdentityStoreDbContext>();
+            //.AddDefaultTokenProviders();
+            //services.AddIdentityCore<User>().AddRoles<IdentityRole>().AddEntityFrameworkStores<IdentityStoreDbContext>();
             services.AddScoped<IBasketRepository, BasketRepository>();
             return services;
         }

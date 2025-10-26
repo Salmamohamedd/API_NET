@@ -11,4 +11,7 @@ global using Services;
 global using E_Commerce.API.Extensions;
 global using Persistence.Identity;
 global using StackExchange.Redis;
+global using Domain.Entities.IdentityModule;
+global using Microsoft.AspNetCore.Identity;
+
 
