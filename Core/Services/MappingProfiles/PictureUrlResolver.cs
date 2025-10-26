@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using Domain.Entities.ProductModule;
 using Microsoft.Extensions.Configuration;
-using Shared.DTOs;
+using Shared.DTOs.ProductModule;
 
 namespace Services.MappingProfiles
 {

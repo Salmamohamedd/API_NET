@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Services.Abstraction.Contracts;
 using Shared;
-using Shared.DTOs;
+using Shared.DTOs.ProductModule;
 using Shared.Enums;
 using Shared.ErrorModels;
 
