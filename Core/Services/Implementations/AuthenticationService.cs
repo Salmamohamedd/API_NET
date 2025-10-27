@@ -1,8 +1,10 @@
 ﻿using Domain.Entities.IdentityModule;
 using Domain.Exceptions;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Services.Abstraction.Contracts;
+using Shared.Common;
 using Shared.DTOs.IdentityModule;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -10,7 +12,7 @@ using System.Text;
 
 namespace Services.Implementations
 {
-    public class AuthenticationService(UserManager<User> _userManager) : IAuthenticationService
+    public class AuthenticationService(UserManager<User> _userManager, IOptions<JwtOptions> _options) : IAuthenticationService
     {
         public async Task<UserResultDto> LoginAsync(LoginDto loginDto)
         {
@@ -46,6 +48,7 @@ namespace Services.Implementations
         // helper method
         private async Task<string> CreateTokenAsync(User user)
         {
+            var jwtOptions = _options.Value;
             // claims
             var claims = new List<Claim>
             {
@@ -58,12 +61,12 @@ namespace Services.Implementations
                 claims.Add(new Claim(ClaimTypes.Role, role));
             }
             // secret key
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("da9251b5afe1cead4ec6c9b6c769fd64fa354f5392148ff3bb3534ea3abda75d"));
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.SecretKey));
             // algorithm
             var signInCreds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
             // now create token
-            var token = new JwtSecurityToken(issuer: "https://localhost:7193", audience: "AngularProject"
-                , claims: claims, expires: DateTime.UtcNow.AddDays(30), signingCredentials: signInCreds);
+            var token = new JwtSecurityToken(issuer: jwtOptions.Issuer, audience: jwtOptions.Audience
+                , claims: claims, expires: DateTime.UtcNow.AddDays(jwtOptions.ExpirationInDays), signingCredentials: signInCreds);
             // WriteToken [Object member method] => JwtSecurityTokenHandler
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
