@@ -2,6 +2,7 @@
 using Domain.Contracts;
 using Domain.Entities.BasketModule;
 using Domain.Exceptions;
+using Domain.Exceptions.NotFoundExceptions;
 using Services.Abstraction.Contracts;
 using Shared.DTOs.BasketModule;
 

@@ -2,6 +2,7 @@
 using Domain.Contracts;
 using Domain.Entities.ProductModule;
 using Domain.Exceptions;
+using Domain.Exceptions.NotFoundExceptions;
 using Services.Abstraction.Contracts;
 using Services.Specifications;
 using Shared;

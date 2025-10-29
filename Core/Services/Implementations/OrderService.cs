@@ -45,7 +45,7 @@ namespace Services.Implementations
         private OrderItem CreateOrderItem(BasketItem item, Product product)
         {
             var productInOrder = new ProductInOrderItem(product.Id, product.Name, product.PictureUrl);
-            return new OrderItem(productInOrder, item.Price, item.Quantity);
+            return new OrderItem(productInOrder, product.Price, item.Quantity);
         }
 
         public async Task<IEnumerable<DeliveryMethodResult>> GetDeliveryMethodsAsync()
