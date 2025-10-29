@@ -3,6 +3,20 @@ namespace Domain.Entities.OrderModule
 {
     public class Order : BaseEntity<Guid>
     {
+        public Order(string userEmail, ShippingAddress shippingAddress, ICollection<OrderItem> orderItems, DeliveryMethod deliveryMethod, decimal subTotal)
+        {
+            Id = Guid.NewGuid();
+            UserEmail = userEmail;
+            ShippingAddress = shippingAddress;
+            OrderItems = orderItems;
+            DeliveryMethod = deliveryMethod;
+            SubTotal = subTotal;
+        }
+        public Order()
+        {
+            
+        }
+
         public string UserEmail { get; set; } = string.Empty;
         public ShippingAddress ShippingAddress { get; set; }
         public ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();

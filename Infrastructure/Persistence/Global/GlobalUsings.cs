@@ -9,5 +9,8 @@ global using StackExchange.Redis;
 global using System.Text.Json;
 global using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 global using Domain.Entities.IdentityModule;
+global using Domain.Entities.OrderModule;
+global using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
 
 
