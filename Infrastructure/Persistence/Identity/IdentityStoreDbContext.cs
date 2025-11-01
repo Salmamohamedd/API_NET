@@ -1,4 +1,5 @@
-﻿namespace Persistence.Identity
+﻿using Address = Domain.Entities.IdentityModule.Address;
+namespace Persistence.Identity
 {
     public class IdentityStoreDbContext : IdentityDbContext
     {

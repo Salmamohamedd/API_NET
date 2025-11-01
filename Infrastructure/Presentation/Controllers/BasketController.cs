@@ -16,7 +16,7 @@ namespace Presentation.Controllers
         [HttpPost] // BaseUrl/api/Basket [POST]
         public async Task<ActionResult<BasketDto>> CreateOrUpdateBasketAsync(BasketDto basketDto)
             => Ok(await _serviceManager.BasketService.CreateOrUpdateBasketAsync(basketDto));
-        // Delet
+        // Delete
         [HttpDelete("{id}")] // BaseUrl/api/Basket/Basket01 [DELETE]
         public async Task<ActionResult> DeleteBasketAsync(string id)
         {
