@@ -1,4 +1,4 @@
-﻿namespace Shared.DTOs
+﻿namespace Shared.DTOs.ProductModule
 {
     public record ProductResultDto
     {

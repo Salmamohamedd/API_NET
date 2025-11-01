@@ -2,15 +2,13 @@
 using Microsoft.AspNetCore.Mvc;
 using Services.Abstraction.Contracts;
 using Shared;
-using Shared.DTOs;
+using Shared.DTOs.ProductModule;
 using Shared.Enums;
 using Shared.ErrorModels;
 
 namespace Presentation.Controllers
 {
-    [ApiController]
-    [Route("api/[controller]")]
-    public class ProductsController(IServiceManager _serviceManager) : ControllerBase
+    public class ProductsController(IServiceManager _serviceManager) : ApiController
     {
         // EndPoint ==> Get AllProducts
         [HttpGet] // BaseUrl/api/Products [GET]
@@ -27,12 +25,9 @@ namespace Presentation.Controllers
         public async Task<ActionResult<IEnumerable<TypeResultDto>>> GetAllTypesAsync()
             => Ok(await _serviceManager.ProductService.GetAllTypesAsync());
 
-        [ProducesResponseType(typeof(ProductResultDto), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ErrorDetails), StatusCodes.Status500InternalServerError)]
-        [ProducesResponseType(typeof(ErrorDetails), StatusCodes.Status404NotFound)]
-        [ProducesResponseType(typeof(ValidationErrorResponse), StatusCodes.Status400BadRequest)]
         // EndPoint ==> Get Product By Id
         [HttpGet("{id:int}")] // BaseUrl/api/Products/{id} [GET]
+        [ProducesResponseType(typeof(ProductResultDto), StatusCodes.Status200OK)]
         public async Task<ActionResult<ProductResultDto>> GetProductById(int id)
             => Ok(await _serviceManager.ProductService.GetProductByIdAsync(id));
     }

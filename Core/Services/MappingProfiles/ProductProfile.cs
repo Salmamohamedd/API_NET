@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using Domain.Entities.ProductModule;
-using Shared.DTOs;
+using Shared.DTOs.ProductModule;
 
 namespace Services.MappingProfiles
 {

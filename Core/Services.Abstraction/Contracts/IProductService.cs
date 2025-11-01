@@ -1,5 +1,5 @@
 ﻿using Shared;
-using Shared.DTOs;
+using Shared.DTOs.ProductModule;
 using Shared.Enums;
 
 namespace Services.Abstraction.Contracts
