@@ -11,7 +11,7 @@ namespace E_Commerce.API
 
             #region DI Container
             // Web API Services
-            builder.Services.AddWebApiServices();
+            builder.Services.AddWebApiServices(builder.Configuration);
 
             // Infrastructure Services
             builder.Services.AddInfrastructureServices(builder.Configuration);
@@ -37,6 +37,7 @@ namespace E_Commerce.API
 
             app.UseHttpsRedirection();
             app.UseStaticFiles();
+            app.UseCors("CorsPolicy");
             app.UseAuthentication(); // step 1
             app.UseAuthorization(); // step 2
 

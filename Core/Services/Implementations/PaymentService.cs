@@ -53,13 +53,13 @@ namespace Services.Implementations
 
         private long CalculateTotalAsync(CustomerBasket basket)
         {
-            var amount = (long) (basket.BasketItems.Sum(i => i.Quantity * i.Price) + basket.ShippingPrice) * 100;
+            var amount = (long) (basket.Items.Sum(i => i.Quantity * i.Price) + basket.ShippingPrice) * 100;
             return amount;
         }
 
         private async Task ValidateBasketAsync(CustomerBasket basket)
         {
-            foreach (var item in basket.BasketItems)
+            foreach (var item in basket.Items)
             {
                 var product = await _unitOfWork.GetRepository<Product, int>()
                     .GetByIdAsync(item.Id)
