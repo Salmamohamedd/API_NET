@@ -35,7 +35,7 @@ namespace Services.Implementations
             // 4] Calculate Subtotal ==> OrderItems ==> OrderItem.Quantity * OrderItem.Price
             var subTotal = orderItems.Sum(o => o.Price * o.Quantity);
             // 5] Create object from order ==> params, Add DB, Save Changes
-            var orderToCreate = new Order(userEmail, address, orderItems, deliveryMethod, subTotal);
+            var orderToCreate = new Order(userEmail, address, orderItems, deliveryMethod, subTotal, basket.PaymentIntentId);
             await _unitOfWork.GetRepository<Order, Guid>().AddAsync(orderToCreate); // saved locally
             await _unitOfWork.SaveChangesAsync(); // saved in DB
             // 6] Map<Order, OrderResult> 
