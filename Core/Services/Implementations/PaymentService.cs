@@ -5,9 +5,12 @@ using Domain.Entities.OrderModule;
 using Domain.Exceptions.NotFoundExceptions;
 using Microsoft.Extensions.Configuration;
 using Services.Abstraction.Contracts;
+using Services.Specifications;
 using Shared.DTOs.BasketModule;
 using Stripe;
 using Product = Domain.Entities.ProductModule.Product;
+using Order = Domain.Entities.OrderModule.Order;
+
 namespace Services.Implementations
 {
     public class PaymentService(IConfiguration _configuration, IBasketRepository _basketRepository,
@@ -77,6 +80,60 @@ namespace Services.Implementations
         {
             return await _basketRepository.GetBasketAsync(basketId)
                 ?? throw new BasketNotFoundException(basketId);
+        }
+
+        public async Task UpdatePaymentStatusAsync(string json, string signatureHeader)
+        {
+            string endpointSecret = _configuration.GetSection("StripeSettings")["EndPointSecret"];
+            
+            var stripeEvent = EventUtility.ParseEvent(json, throwOnApiVersionMismatch: false);
+
+            stripeEvent = EventUtility.ConstructEvent(json, signatureHeader, endpointSecret, throwOnApiVersionMismatch: false);
+            var paymentIntent = stripeEvent.Data.Object as PaymentIntent;
+
+            if (stripeEvent.Type == EventTypes.PaymentIntentSucceeded)
+            {
+                // Change order payment status => paymentRecieved
+                await UpdatePaymentStatusRecievedAsync(paymentIntent.Id);
+            }
+            else if (stripeEvent.Type == EventTypes.PaymentIntentPaymentFailed)
+            {
+                // change order payment status => PaymentFailed
+                await UpdatePaymentStatusFailedAsync(paymentIntent.Id);
+
+            }
+            else
+            {
+                // Unexpected event type
+                Console.WriteLine("Unhandled event type: {0}", stripeEvent.Type);
+            }
+                
+        }
+
+        private async Task UpdatePaymentStatusFailedAsync(string paymentIntentId)
+        {
+            var orderRepo = _unitOfWork.GetRepository<Order, Guid>();
+            var order = await orderRepo
+                .GetByIdAsync(new OrderWithPaymentIntentIdSpecifications(paymentIntentId));
+            if(order is not null)
+            {
+                order.PaymentStatus = OrderPaymentStatus.PaymentFailed;
+                orderRepo.Update(order);
+                await _unitOfWork.SaveChangesAsync();
+            }
+        }
+
+        private async Task UpdatePaymentStatusRecievedAsync(string paymentIntentId)
+        {
+            var orderRepo = _unitOfWork.GetRepository<Order, Guid>();
+            var order = await orderRepo
+                .GetByIdAsync(new OrderWithPaymentIntentIdSpecifications(paymentIntentId));
+            if (order is not null)
+            {
+                order.PaymentStatus = OrderPaymentStatus.PaymentReceived;
+                orderRepo.Update(order);
+                await _unitOfWork.SaveChangesAsync();
+            }
         }
     }
 }
