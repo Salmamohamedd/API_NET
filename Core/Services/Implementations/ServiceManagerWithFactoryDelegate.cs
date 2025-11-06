@@ -4,7 +4,8 @@ namespace Services.Implementations
 {
     public class ServiceManagerWithFactoryDelegate(Func<IProductService> _productFactory,
         Func<IOrderService> _orderFactory, Func<IAuthenticationService> _authFactory,
-        Func<IPaymentService> _paymentFactory, Func<IBasketService> _basketFactory) : IServiceManager
+        Func<IPaymentService> _paymentFactory, Func<IBasketService> _basketFactory,
+        Func<ICacheService> _cacheService) : IServiceManager
     {
         public IProductService ProductService => _productFactory.Invoke();
 
@@ -15,5 +16,7 @@ namespace Services.Implementations
         public IOrderService OrderService => _orderFactory.Invoke();
 
         public IPaymentService PaymentService => _paymentFactory.Invoke();
+
+        public ICacheService CacheService => _cacheService.Invoke();
     }
 }
