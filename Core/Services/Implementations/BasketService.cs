@@ -8,7 +8,7 @@ using Shared.DTOs.BasketModule;
 
 namespace Services.Implementations
 {
-    internal class BasketService(IBasketRepository _basketRepository, IMapper _mapper) : IBasketService
+    public class BasketService(IBasketRepository _basketRepository, IMapper _mapper) : IBasketService
     {
         public async Task<BasketDto> CreateOrUpdateBasketAsync(BasketDto basketDto)
         {
